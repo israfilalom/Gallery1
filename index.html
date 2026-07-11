@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Premium Gallery Collection</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="header">
+        <h1>💎 Premium Gallery Collection</h1>
+        <p>Explore Stunning Photography & Beautiful Moments</p>
+    </div>
+
+    <div class="view-image">
+        <img src="" alt="">
+        <div class="close-btn">&times;</div>
+    </div>
+
+    <div class="image-container">
+
+        <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?w=1000" alt="">
+        <img src="https://images.unsplash.com/photo-1519608487953-e999c86e7455?w=1000" alt="">
+        <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=1000" alt="">
+        <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=1000" alt="">
+        <img src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?w=1000" alt="">
+        <img src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=1000" alt="">
+        <img src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?w=1000" alt="">
+        <img src="https://images.unsplash.com/photo-1469474968028-56623f02e42e?w=1000" alt="">
+
+    </div>
+
+    <script>
+        const images = document.querySelectorAll(".image-container img");
+        const viewImage = document.querySelector(".view-image");
+        const fullImage = document.querySelector(".view-image img");
+        const closeBtn = document.querySelector(".close-btn");
+
+        images.forEach(img => {
+            img.addEventListener("click", () => {
+                fullImage.src = img.src;
+                viewImage.style.display = "flex";
+            });
+        });
+
+        closeBtn.addEventListener("click", () => {
+            viewImage.style.display = "none";
+        });
+
+        viewImage.addEventListener("click", (e) => {
+            if(e.target !== fullImage){
+                viewImage.style.display = "none";
+            }
+        });
+
+        document.addEventListener("keydown", (e) => {
+            if(e.key === "Escape"){
+                viewImage.style.display = "none";
+            }
+        });
+    </script>
+
+</body>
+</html>
